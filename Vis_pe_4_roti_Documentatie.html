@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vis pe 4 Roți - Documentație Proiect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        @media print {
+            body { background-color: white; }
+            .page { page-break-after: always; }
+        }
+
+        .page {
+            background-color: white;
+            margin: 20px auto;
+            padding: 50px;
+            max-width: 850px;
+            min-height: 1190px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* PAGINA TITLU */
+        .title-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 1190px;
+        }
+
+        .title-page h1 {
+            font-size: 48px;
+            color: #2563eb;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .title-page .emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .title-page h2 {
+            font-size: 24px;
+            color: #475569;
+            margin-bottom: 40px;
+        }
+
+        .title-page .author-info {
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 80px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .author-info p {
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .author-info strong {
+            color: #2563eb;
+        }
+
+        /* HEADINGS */
+        h1 {
+            font-size: 32px;
+            color: #2563eb;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 24px;
+            color: #1e40af;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 18px;
+            color: #2563eb;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* CUPRINS */
+        .toc {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .toc ol {
+            margin-left: 20px;
+        }
+
+        .toc li {
+            margin-bottom: 10px;
+        }
+
+        /* TABELE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background-color: #2563eb;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* CODE BLOCKS */
+        code {
+            background-color: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        pre {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        /* BOXES */
+        .box {
+            background: #f0f8ff;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        .box strong {
+            color: #2563eb;
+        }
+
+        /* IMAGINI */
+        .diagram {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+            text-align: center;
+            font-style: italic;
+            color: #475569;
+        }
+
+        /* FOOTER */
+        .footer-page {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAGINA 1: TITLU -->
+<div class="page title-page">
+    <div class="emoji">🚗</div>
+    <h1>VIS PE 4 ROȚI</h1>
+    <h2>Pasiunea pentru automobile</h2>
+    <h2 style="font-size: 16px; margin-top: 60px;">Platformă Web de Anunțuri Automobile</h2>
+    
+    <div class="author-info">
+        <p><strong>Autor:</strong> Oglicerobertmihai-creator</p>
+        <p><strong>Profesor coordonator:</strong> [Completati]</p>
+        <p><strong>Institución:</strong> [Completati]</p>
+        <p><strong>Data:</strong> 2026</p>
+        <p><strong>Licență:</strong> Open Source - MIT</p>
+    </div>
+    
+    <div class="footer-page" style="position: absolute; bottom: 50px; left: 0; right: 0;">
+        <p>Proiect Atestat - Informatică</p>
+    </div>
+    <div class="page-number">1</div>
+</div>
+
+<!-- PAGINA 2: CUPRINS -->
+<div class="page">
+    <h1>Cuprins</h1>
+    
+    <div class="toc">
+        <ol>
+            <li><strong>Enunțarea Temei</strong> (Pagina 3)</li>
+            <li><strong>Justificarea Alegerii Temei</strong> (Pagina 4)</li>
+            <li><strong>Descrierea Aplicației</strong> (Paginile 5-8)
+                <ol>
+                    <li>Prezentare generală</li>
+                    <li>Funcționalități principale</li>
+                    <li>Interfața utilizatorului</li>
+                    <li>Fluxul datelor</li>
+                </ol>
+            </li>
+            <li><strong>Codul Sursă</strong> (Paginile 9-15)
+                <ol>
+                    <li>Structura HTML</li>
+                    <li>Stiluri CSS</li>
+                    <li>Logica JavaScript</li>
+                </ol>
+            </li>
+            <li><strong>Detalii Tehnice</strong> (Paginile 16-17)</li>
+            <li><strong>Limbaje și Marcaje</strong> (Paginile 18-19)</li>
+            <li><strong>Concluzii</strong> (Pagina 20)</li>
+        </ol>
+    </div>
+
+    <div style="margin-top: 60px; text-align: center; color: #999;">
+        <p><em>Document generat în 2026</em></p>
+    </div>
+    <div class="page-number">2</div>
+</div>
+
+<!-- PAGINA 3: ENUNȚAREA TEMEI -->
+<div class="page">
+    <h1>Enunțarea Temei</h1>
+    
+    <h2>Titlul Proiectului</h2>
+    <p><strong>"Vis pe 4 Roți - Platformă Web de Anunțuri Automobile"</strong></p>
+    
+    <h2>Descriere Brevă</h2>
+    <p>
+        "Vis pe 4 Roți" este o aplicație web interactivă și modernă destinată publicării și căutării anunțurilor de mașini. 
+        Platforma oferă utilizatorilor posibilitatea de a adăuga anunțuri cu detalii complete despre vehicule, inclusiv imagine, 
+        preț, an de fabricație, kilometraj și date de contact. Aplicația dispune de sistem avansat de filtrare și sortare 
+        după diverse criterii, funcție de favorite cu salvare persistentă, și interfață responsivă cu mod dark/light.
+    </p>
+    
+    <h2>Obiectivele Principale</h2>
+    <ul>
+        <li><strong>Funcționalitate completă:</strong> Adăugare, ștergere și vizionare anunțuri de mașini</li>
+        <li><strong>Filtrare și sortare avansată:</strong> După marcă, preț, an de fabricație și date de creare</li>
+        <li><strong>Sistem de favorite:</strong> Salvarea anunțurilor preferate cu persistență în localStorage</li>
+        <li><strong>Interfață modernă:</strong> Design responsive cu tema dark/light automată</li>
+        <li><strong>Compresie imagini:</strong> Optimizarea imaginilor pentru performanță</li>
+        <li><strong>Modal interactiv:</strong> Vizionare detalii anunț cu contact direct (telefon/SMS)</li>
+        <li><strong>Validare formular:</strong> Asigurarea corectitudinii datelor introduse</li>
+        <li><strong>Persistență date:</strong> Salvare automată în localStorage fără servidor</li>
+    </ul>
+
+    <h2>Zona Țintă</h2>
+    <p>
+        Aplicația este destinată:
+    </p>
+    <ul>
+        <li>Persoanelor care doresc să vândă automobiile</li>
+        <li>Cumpărătorilor care caută mașini în diverse categorii de preț</li>
+        <li>Comercianților de autoturisme</li>
+        <li>Pasionaților de automobile care doresc să exploreze oferte</li>
+    </ul>
+
+    <div class="page-number">3</div>
+</div>
+
+<!-- PAGINA 4: JUSTIFICAREA ALEGERII TEMEI -->
+<div class="page">
+    <h1>Justificarea Alegerii Temei</h1>
+    
+    <h2>Relevanța Temei</h2>
+    <p>
+        Piața de vânzare cumpărare a autoturismelor este una dintre cele mai dinamice din lume. 
+        În România, platforma AutoVit (și altele similare) demonstrează cererea vastă de soluții digitale 
+        pentru publicarea și căutarea anunțurilor. Crearea unei platforme educaționale pe această temă 
+        permite demonstrarea competențelor de web development într-un context real și relevant.
+    </p>
+
+    <h2>Importanța Economică</h2>
+    <p>
+        Sectorul automobilist reprezintă una dintre cele mai importante industrii. Digitalizarea acestuia 
+        prin platforme web oferă:
+    </p>
+    <ul>
+        <li>Acces ușor la o bază largă de cumpărători potențiali</li>
+        <li>Reducerea costurilor de marketing tradițional</li>
+        <li>Transparență și încredere crescută în tranzacții</li>
+        <li>Economie de timp pentru vânzători și cumpărători</li>
+    </ul>
+
+    <h2>Cererea de Soluții Web Moderne</h2>
+    <p>
+        În era digitală, orice afacere care nu dispune de o prezență online riscă să rămână în urmă. 
+        Platformele de anunțuri necesită:
+    </p>
+    <ul>
+        <li>Interfețe intuitive și ușor de folosit</li>
+        <li>Responsivitate pe toate dispozitivele (desktop, tablet, mobile)</li>
+        <li>Performanță ridicată și tiempo de încărcare rapid</li>
+        <li>Mod dark/light pentru confort utilizatorului</li>
+        <li>Funcții avansate de căutare și filtrare</li>
+    </ul>
+
+    <h2>Oportunități de Învățare Tehnică</h2>
+    <p>
+        Acest proiect oferă oportunități excelente pentru a demonstra competențe în:
+    </p>
+    <ul>
+        <li><strong>HTML5:</strong> Elemente semantice, input types avansate</li>
+        <li><strong>CSS3:</strong> Variabile, Flexbox, Grid, animații, responsive design</li>
+        <li><strong>JavaScript ES6+:</strong> Manipulare DOM, event handling, array methods, localStorage API</li>
+        <li><strong>Canvas API:</strong> Compresie și procesare imagini</li>
+        <li><strong>Optimizări:</strong> Performanță, UX, accesibilitate</li>
+    </ul>
+
+    <div class="page-number">4</div>
+</div>
+
+<!-- PAGINA 5: DESCRIEREA APLICAȚIEI - PARTE 1 -->
+<div class="page">
+    <h1>Descrierea Aplicației</h1>
+    
+    <h2>1. Prezentare Generală</h2>
+    <p>
+        "Vis pe 4 Roți" este o aplicație web Single Page Application (SPA) care funcționează complet 
+        în browser fără necesitatea unui server backend. Datele sunt stocate local în browserul utilizatorului 
+        folosind API-ul localStorage, ceea ce permite persistență și sincronizare instantanee.
+    </p>
+
+    <div class="diagram">
+        CLIENT SIDE<br>
+        HTML5 + CSS3 + JavaScript ES6+<br>
+        ↓<br>
+        LocalStorage (Date Persistente)<br>
+        ↓<br>
+        Canvas API (Compresie Imagini)<br>
+        ↓<br>
+        DOM Manipulation + Event Listeners
+    </div>
+
+    <h2>Arhitectura Aplicației</h2>
+    <p>
+        Aplicația funcționează pe următoarea arhitectură:
+    </p>
+    <ul>
+        <li><strong>Interfață HTML:</strong> Formular pentru adăugare anunțuri și grilă de anunțuri</li>
+        <li><strong>Stil CSS:</strong> Design responsive cu variabile CSS pentru teme (light/dark)</li>
+        <li><strong>Logică JavaScript:</strong> Gestionarea stării, filtrare, sortare, favoriteuri</li>
+        <li><strong>Stocare Date:</strong> LocalStorage pentru anunțuri, favorite și preferințe temă</li>
+    </ul>
+
+    <h2>Fluxul Principal de Utilizare</h2>
+    <ol>
+        <li><strong>Utilizatorul accesează aplicația</strong> → Se încarcă tema și datele salvate</li>
+        <li><strong>Adaugă un anunț nou</strong> → Completează formularul și încarcă o imagine</li>
+        <li><strong>Imaginea este compresată</strong> → Folosind Canvas API pentru a economisi spațiu</li>
+        <li><strong>Anunțul este salvat</strong> → În localStorage cu timp de creare</li>
+        <li><strong>Utilizatorul vede anunțurile</strong> → În grilă cu infomaţii de bază</li>
+        <li><strong>Filtrare/Sortare</strong> → Detectare input timp real și re-render</li>
+        <li><strong>Vizionare detalii</strong> → Modal cu telefon și SMS</li>
+        <li><strong>Salvare în favorite</strong> → Cu persistență automată</li>
+    </ol>
+
+    <div class="page-number">5</div>
+</div>
+
+<!-- PAGINA 6: DESCRIEREA APLICAȚIEI - PARTE 2 -->
+<div class="page">
+    <h1>Descrierea Aplicației (Continuare)</h1>
+    
+    <h2>2. Funcționalități Principale</h2>
+    
+    <h3>A. Adăugare Anunț</h3>
+    <ul>
+        <li><strong>Formular complet:</strong> Marcă, preț, an, rulaj, combustibil, telefon, descriere</li>
+        <li><strong>Upload imagine:</strong> Cu compresie automată pe Canvas</li>
+        <li><strong>Validare:</strong> Campuri obligatorii și verificare tip date</li>
+        <li><strong>Salvare localStorage:</strong> ID unic bazat pe timestamp</li>
+    </ul>
+
+    <h3>B. Filtrare Dinamică</h3>
+    <ul>
+        <li><strong>Căutare după marcă:</strong> In real time cu toLowerCase()</li>
+        <li><strong>Filtru preț maxim:</strong> Eliminează anunțuri peste prag</li>
+        <li><strong>Filtru favorite:</strong> Opțional vizionare doar favorite</li>
+        <li><strong>Combinations:</strong> Filtrele funcționează simultan</li>
+    </ul>
+
+    <h3>C. Sortare Avansată</h3>
+    <table>
+        <tr>
+            <th>Tip Sortare</th>
+            <th>Criteriu</th>
+            <th>Ordinea</th>
+        </tr>
+        <tr>
+            <td>Cele mai noi</td>
+            <td>Data adăugare</td>
+            <td>Descrescător (noi → vechi)</td>
+        </tr>
+        <tr>
+            <td>Preț crescător</td>
+            <td>Preț</td>
+            <td>0 → ∞</td>
+        </tr>
+        <tr>
+            <td>Preț descrescător</td>
+            <td>Preț</td>
+            <td>∞ → 0</td>
+        </tr>
+        <tr>
+            <td>An mai nou</td>
+            <td>An fabricație</td>
+            <td>2026 → 1900</td>
+        </tr>
+    </table>
+
+    <h3>D. Sistem Favorite</h3>
+    <ul>
+        <li>Buton inimă (❤️ / 🤍) pe fiecare anunț</li>
+        <li>Toggle favorite instantaneu</li>
+        <li>Salvare în array dedicat în localStorage</li>
+        <li>Buton "Favorite" pentru afișare doar anunțuri marcate</li>
+    </ul>
+
+    <h3>E. Modal Detalii</h3>
+    <ul>
+        <li>Imagine full size</li>
+        <li>Toate specurile mașinii</li>
+        <li>Descriere completă</li>
+        <li>Buton telefon (tel: protocol)</li>
+        <li>Buton SMS (sms: protocol)</li>
+    </ul>
+
+    <div class="page-number">6</div>
+</div>
+
+<!-- PAGINA 7: DESCRIEREA APLICAȚIEI - PARTE 3 -->
+<div class="page">
+    <h1>Descrierea Aplicației (Continuare)</h1>
+    
+    <h2>3. Interfața Utilizatorului</h2>
+    
+    <h3>Layout Principal</h3>
+    <pre>
+┌─────────────────────────────────────────┐
+│  LOGO + TITLU + BUTON TEMA (TOP-RIGHT)  │
+├─────────────────────────────────────────┤
+│         SUBTITLU (Pasiunea...)          │
+├─────────────────────────────────────────┤
+│   FORMULAR ADĂUGARE ANUNȚ (BOX)         │
+├─────────────────────────────────────────┤
+│  FILTRE | SEARCH | SORTARE | BTN FAV    │
+├─────────────────────────────────────────┤
+│                                         │
+│  ┌──────────┐  ┌──────────┐            │
+│  │ CARD 1   │  │ CARD 2   │  ...       │
+│  │ [IMG]    │  │ [IMG]    │            │
+│  │ DETALII  │  │ DETALII  │            │
+│  └──────────┘  └──────────┘            │
+│                                         │
+└─────────────────────────────────────────┘
+    </pre>
+
+    <h3>Responsive Design</h3>
+    <table>
+        <tr>
+            <th>Dispozitiv</th>
+            <th>Lățime</th>
+            <th>Coloane Grilă</th>
+        </tr>
+        <tr>
+            <td>Mobile</td>
+            <td>&lt; 768px</td>
+            <td>1 coloană</td>
+        </tr>
+        <tr>
+            <td>Tablet</td>
+            <td>768px - 1024px</td>
+            <td>2 coloane</td>
+        </tr>
+        <tr>
+            <td>Desktop</td>
+            <td>&gt; 1024px</td>
+            <td>3-4 coloane</td>
+        </tr>
+    </table>
+
+    <h2>4. Tema Dark/Light</h2>
+    <p>
+        Aplicația folosește <strong>CSS Custom Properties (variabile CSS)</strong> pentru ușor schimb de temă:
+    </p>
+    
+    <table>
+        <tr>
+            <th>Variabilă CSS</th>
+            <th>Valoare Light</th>
+            <th>Valoare Dark</th>
+        </tr>
+        <tr>
+            <td>--bg-color</td>
+            <td>#e0f2fe (albastru clar)</td>
+            <td>#0f172a (negru)</td>
+        </tr>
+        <tr>
+            <td>--text-main</td>
+            <td>#1e3a8a (albastru închis)</td>
+            <td>#f8fafc (alb)</td>
+        </tr>
+        <tr>
+            <td>--box-bg</td>
+            <td>rgba(255,255,255,0.95)</td>
+            <td>#1e293b</td>
+        </tr>
+        <tr>
+            <td>--btn-primary</td>
+            <td>#2563eb</td>
+            <td>#38bdf8</td>
+        </tr>
+    </table>
+
+    <div class="page-number">7</div>
+</div>
+
+<!-- PAGINA 8: DESCRIEREA APLICAȚIEI - PARTE 4 -->
+<div class="page">
+    <h1>Descrierea Aplicației (Continuare)</h1>
+    
+    <h2>5. Structura Datelor</h2>
+    
+    <h3>Obiect Anunț</h3>
+    <pre>
+{
+  id: "1704067200000",           // Timestamp unic
+  marca: "BMW 320d",              // String
+  pret: 25000,                    // Număr (Euro)
+  an: 2022,                       // Număr
+  rulaj: "45000",                 // String km
+  combustibil: "Diesel",          // String
+  telefon: "+40123456789",        // String
+  descriere: "Mașină în stare...",// String
+  imagine: "data:image/jpeg;...", // Base64 (compresată)
+  dataAdaugare: 1704067200000     // Timestamp
+}
+    </pre>
+
+    <h3>Structura localStorage</h3>
+    <table>
+        <tr>
+            <th>Cheie</th>
+            <th>Tip</th>
+            <th>Conținut</th>
+        </tr>
+        <tr>
+            <td>vis_ads_v3</td>
+            <td>JSON Array</td>
+            <td>Listă anunțuri</td>
+        </tr>
+        <tr>
+            <td>vis_favs_v3</td>
+            <td>JSON Array</td>
+            <td>Liste ID-uri favorite</td>
+        </tr>
+        <tr>
+            <td>vis_theme_v3</td>
+            <td>String</td>
+            <td>"dark" | "light"</td>
+        </tr>
+    </table>
+
+    <h2>6. Ciclu de Viață Anunț</h2>
+    <ol>
+        <li><strong>Creare:</strong> Utilizator completează formular</li>
+        <li><strong>Upload imagine:</strong> Selectare fișier</li>
+        <li><strong>Compresie:</strong> Canvas API redimensionează și comprimează</li>
+        <li><strong>Validare:</strong> Verificare campuri obligatorii</li>
+        <li><strong>Salvare:</strong> Adăugare în array și localStorage</li>
+        <li><strong>Afișare:</strong> Re-render grilă cu anunț nou (pe top)</li>
+        <li><strong>Filtrare:</strong> Anunț respectă filtrele active</li>
+        <li><strong>Ștergere:</strong> Utilizator confirmă și anunț se șterge din array</li>
+    </ol>
+
+    <h2>7. Securitate și Limitări</h2>
+    <ul>
+        <li><strong>XSS Protection:</strong> innerHTML vs textContent pentru date user</li>
+        <li><strong>Limitare memorie:</strong> Compresie imagine (max 500x500px)</li>
+        <li><strong>Validare input:</strong> Type=tel, type=number cu min/max</li>
+        <li><strong>Try-catch localStorage:</strong> Gestionare eroare capacity exceeded</li>
+    </ul>
+
+    <div class="page-number">8</div>
+</div>
+
+<!-- PAGINA 9: CODUL SURSĂ - HTML -->
+<div class="page">
+    <h1>Codul Sursă - HTML5</h1>
+    
+    <h2>Structura de Bază</h2>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="ro"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Vis pe 4 Roți&lt;/title&gt;
+    &lt;style&gt; ... &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- BUTON TEMĂ --&gt;
+    &lt;button class="theme-toggle" onclick="toggleTheme()"&gt;🌙&lt;/button&gt;
+
+    &lt;div class="container"&gt;
+        &lt;!-- TITLU CU SVG ROATĂ --&gt;
+        &lt;h1 class="main-title"&gt;
+            Vis pe 4 r
+            &lt;svg class="wheel-icon"&gt; ... &lt;/svg&gt;
+            ți
+        &lt;/h1&gt;
+        &lt;p class="subtitle"&gt;Pasiunea pentru automobile&lt;/p&gt;
+
+        &lt;!-- FORMULAR ADĂUGARE ANUNȚ --&gt;
+        &lt;div class="box"&gt;
+            &lt;h2&gt;🚗 Adaugă un vis în garaj&lt;/h2&gt;
+            &lt;form id="autoForm"&gt;
+                &lt;div class="grid-form"&gt;
+                    &lt;input type="text" id="marca" required&gt;
+                    &lt;input type="number" id="pret" required&gt;
+                    &lt;input type="number" id="an" required&gt;
+                    &lt;input type="number" id="rulaj" required&gt;
+                    &lt;select id="combustibil"&gt;
+                        &lt;option value="Diesel"&gt;Diesel&lt;/option&gt;
+                        &lt;option value="Benzină"&gt;Benzină&lt;/option&gt;
+                        &lt;option value="Hibrid"&gt;Hibrid&lt;/option&gt;
+                        &lt;option value="Electric"&gt;Electric&lt;/option&gt;
+                    &lt;/select&gt;
+                    &lt;input type="tel" id="telefon" required&gt;
+                    &lt;input type="file" id="poza" accept="image/*"&gt;
+                    &lt;textarea id="descriere" required&gt;&lt;/textarea&gt;
+                    &lt;button type="submit"&gt;📢 Publică&lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/form&gt;
+        &lt;/div&gt;
+
+        &lt;!-- FILTRE ȘI ANUNȚURI --&gt;
+        &lt;div class="box"&gt;
+            &lt;h2&gt;🏎️ Mașini Disponibile&lt;/h2&gt;
+            &lt;div class="filters"&gt;
+                &lt;input type="text" id="searchMarca" placeholder="🔍 Caută..."&gt;
+                &lt;input type="number" id="maxPrice" placeholder="💶 Preț max"&gt;
+                &lt;select id="sortare" onchange="filterAds()"&gt;...&lt;/select&gt;
+                &lt;button id="favToggleBtn" onclick="toggleFavView()"&gt;🤍 Favorite&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;div class="ad-grid" id="adList"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- MODAL DETALII --&gt;
+    &lt;div id="adModal" class="modal-overlay"&gt;
+        &lt;div class="modal-content"&gt;
+            &lt;button class="close-modal" onclick="closeModal()"&gt;&times;&lt;/button&gt;
+            &lt;div id="modalBody"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt; ... &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
